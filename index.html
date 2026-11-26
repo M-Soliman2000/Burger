@@ -1,67 +1,185 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/header.css">
-    <link rel="stylesheet" href="css/footer.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-        integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <title>Get your burger</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0a08">
+  <meta name="description" content="Build your LilKitchen burger, layer by layer.">
+  <title>LilKitchen — Build Your Burger</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23ff5a1f'/%3E%3Cpath d='M17 22h30M14 31h36M18 40h28' stroke='%230b0a08' stroke-width='6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/experience.css">
 </head>
 <body>
-    <header>
-        <div class="container">
-            <i class="fa-solid fa-bars nav" id="nav">
-                <div class="left">
-                    <div class="top">
-                        <h1>a</h1>
-                        <p class="exit">X</p>
-                    </div>
-                    <div class="links">
-                        <a href="#" class="active">Discover</a>
-                        <a href="#">Make Your Burger</a>
-                    </div>
-                </div>
-            </i>
-            <div class="left">
-                <h1>a</h1>
-                <div class="links">
-                    <a href="#">Discover</a>
-                    <a href="#">Make Your Burger</a>
-                </div>
-            </div>
-            <div class="right">
-                <a href="#"><i class="fa-solid fa-phone"></i>Call Me Back</a>
-                <a href="#">8 800 437-87-22</a>
-                <img src="imgs/egy.png" alt="">
-            </div>
-        </div>
-    </header>
-    <main>
-        <div class="container">
-            <h1>Make Your Burger</h1>
-            <button><a href="pages/make_burger.html" >make burger</a></button>
-            <img src="imgs/main-img.png" alt="">
-        </div>
-    </main>
-    <footer>
-        <div class="container">
-            <p>2022. Make Your <span>Burger Privacy Policy</span> | <span>Terms & Conditions</span> </p>
-            <div class="imgs">
-                <img src="imgs/BASE.png" alt="">
-                <img src="imgs/BASE.png" alt="">
-                <img src="imgs/BASE.png" alt="">
-                <img src="imgs/BASE.png" alt="">
-                <img src="imgs/BASE.png" alt="">
-            </div>
-        </div>
-    </footer>
-    <script src="js/script.js"></script>
-    <script src="js/nav.js"></script>
-</body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="LilKitchen home">
+      <img src="imgs/brand/lilkitchen-logo.png" alt="LilKitchen">
+    </a>
 
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a class="active" href="#builder">Build</a>
+      <a href="#ingredientDock">Ingredients</a>
+      <a href="#story">Our fire</a>
+    </nav>
+
+    <div class="header-actions">
+      <span class="service-status"><i aria-hidden="true"></i> Grill is hot</span>
+      <button class="bag-button" id="headerCheckout" type="button" aria-label="Open your order">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.7 8.2h10.6l1.3 12H5.4l1.3-12Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+        <span id="bagCount">0</span>
+      </button>
+      <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Toggle menu">
+        <span></span><span></span>
+      </button>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <a href="#builder">Build your burger</a>
+      <a href="#ingredientDock">Ingredients</a>
+      <a href="#story">Our fire</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="builder-section" id="builder">
+      <aside class="ingredient-dock" id="ingredientDock" aria-labelledby="ingredientTitle">
+        <div class="dock-art" aria-hidden="true">LIL<br>KITCHEN</div>
+        <div class="dock-heading">
+          <p class="eyebrow"><span></span>Build your bite</p>
+          <h1 id="ingredientTitle">YOUR BURGER.<br><em>NO RULES.</em></h1>
+          <p>Tap any ingredient card to add one. Stack as many as you want.</p>
+        </div>
+
+        <div class="category-tabs" role="group" aria-label="Filter ingredients">
+          <button class="active" type="button" data-filter="all">All</button>
+          <button type="button" data-filter="protein">Grill</button>
+          <button type="button" data-filter="fresh">Fresh</button>
+          <button type="button" data-filter="finish">Finish</button>
+        </div>
+
+        <div class="ingredient-rail" id="ingredientRail"></div>
+
+        <button class="text-action" id="randomizeButton" type="button">
+          <span class="dice" aria-hidden="true">✦</span>
+          Chef's surprise
+        </button>
+      </aside>
+
+      <div class="burger-lab" id="burgerLab">
+        <div class="stage-copy stage-copy-left" aria-hidden="true">STREET<br>BORN<br>FLAVOR</div>
+        <div class="stage-copy stage-copy-right" aria-hidden="true">LIL<br>KITCHEN<br>BIG BITE</div>
+        <div class="spotlight" aria-hidden="true"></div>
+        <div class="steam steam-one" aria-hidden="true"></div>
+        <div class="steam steam-two" aria-hidden="true"></div>
+
+        <div class="drop-zone" id="dropZone" tabindex="0" aria-label="Your burger. Click ingredient cards or drag ingredients here.">
+          <div class="burger-visual" id="burgerVisual" aria-hidden="true"></div>
+          <div class="grill-shadow" aria-hidden="true"></div>
+          <div class="drop-message" id="dropMessage"><span>+</span> Drop ingredient</div>
+        </div>
+
+        <div class="stack-readout" aria-live="polite"><b id="visibleStackCount">0</b> ingredients · auto-fit active</div>
+
+        <div class="turn-control" aria-hidden="true">
+          <span>Drag to turn</span>
+          <div><i></i></div>
+          <span>360°</span>
+        </div>
+      </div>
+
+      <aside class="order-panel" aria-labelledby="orderTitle">
+        <div class="ticket-top">
+          <div>
+            <p class="panel-label">Your build</p>
+            <h2 id="orderTitle">The Smoke Stack</h2>
+          </div>
+          <button class="reset-button" id="resetButton" type="button">Reset</button>
+        </div>
+
+        <div class="price-row">
+          <span id="totalPrice">$0.00</span>
+          <small>made fresh<br>to order</small>
+        </div>
+
+        <div class="layer-meter">
+          <div class="meter-copy"><span id="layerCount">0 layers stacked</span><strong id="buildStatus">A clean start</strong></div>
+          <div class="meter-track"><i id="meterFill"></i></div>
+        </div>
+
+        <dl class="nutrition-grid">
+          <div><dt id="calories">0</dt><dd>kcal</dd></div>
+          <div><dt id="protein">0g</dt><dd>protein</dd></div>
+          <div><dt id="prepTime">8 min</dt><dd>ready in</dd></div>
+        </dl>
+
+        <div class="order-layers" id="orderLayers" aria-live="polite"></div>
+
+        <button class="checkout-button" id="checkoutButton" type="button">
+          <span>Finish my burger</span>
+          <b id="checkoutPrice">$0.00</b>
+        </button>
+        <p class="panel-note"><span aria-hidden="true">♨</span> Grilled only after you order</p>
+      </aside>
+    </section>
+
+    <section class="fire-story" id="story">
+      <p class="eyebrow"><span></span>LilKitchen rules</p>
+      <h2>STREET BORN.<br><em>FIRE FED.</em></h2>
+      <p>Every patty hits the grill when your order lands. Every vegetable is cut today. Loud flavor, no shortcuts, and a burger that does not exist until you build it.</p>
+      <div class="story-stats">
+        <span><b>100%</b> fresh beef</span>
+        <span><b>0</b> frozen shortcuts</span>
+        <span><b>∞</b> possible stacks</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#top"><img src="imgs/brand/lilkitchen-logo.png" alt="LilKitchen"></a>
+    <p>Street born. Served loud.</p>
+    <p>© 2026 LilKitchen</p>
+  </footer>
+
+  <div class="modal-shell" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="checkout-modal">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close checkout">×</button>
+      <div class="checkout-form-wrap" id="checkoutFormWrap">
+        <p class="eyebrow"><span></span>Final step</p>
+        <h2 id="checkoutTitle">BRING IT HOME.</h2>
+        <p class="checkout-lead">Hot off our grill, straight to your door.</p>
+
+        <div class="checkout-summary">
+          <div class="checkout-thumb"><img src="imgs/exploded-burger-v2.png" alt="Your custom burger"></div>
+          <div><strong id="modalBurgerName">The Smoke Stack</strong><span id="modalLayers">0 layers</span></div>
+          <b id="modalPrice">$0.00</b>
+        </div>
+
+        <form id="checkoutForm">
+          <label><span>Your name</span><input name="name" type="text" autocomplete="name" placeholder="Alex Morgan" required></label>
+          <label><span>Phone</span><input name="phone" type="tel" autocomplete="tel" placeholder="(555) 123-4567" required></label>
+          <label class="wide"><span>Delivery address</span><input name="address" type="text" autocomplete="street-address" placeholder="Street, building, apartment" required></label>
+          <label><span>Delivery</span><select name="delivery"><option>ASAP · 25–35 min</option><option>In 45 minutes</option><option>In 1 hour</option></select></label>
+          <label><span>Payment</span><select name="payment"><option>Pay at the door</option><option>Card on delivery</option></select></label>
+          <button class="place-order" type="submit">Place order · <b id="submitPrice">$0.00</b></button>
+        </form>
+      </div>
+
+      <div class="order-success" id="orderSuccess" hidden>
+        <div class="success-mark">✓</div>
+        <p class="eyebrow"><span></span>Order fired</p>
+        <h2>IT'S ON<br>THE GRILL.</h2>
+        <p>Your custom stack is now being made. Expect it hot at your door in 25–35 minutes.</p>
+        <strong id="orderNumber">ORDER #0000</strong>
+        <button class="checkout-button" type="button" data-close-modal>Back to the kitchen</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/burger-builder.js"></script>
+</body>
 </html>
